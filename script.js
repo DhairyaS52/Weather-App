@@ -1,12 +1,11 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const apiKey = 'YOUR_API_KEY'; // Replace with your OpenWeatherMap API key
+    const apiKey = ''; 
     const cityInput = document.getElementById('cityInput');
     const searchBtn = document.getElementById('searchBtn');
     const currentWeatherDiv = document.getElementById('currentWeather');
     const forecastContainer = document.getElementById('forecastContainer');
     const errorMessage = document.getElementById('errorMessage');
     
-    // Event listener for search button
     searchBtn.addEventListener('click', fetchWeather);
     cityInput.addEventListener('keypress', function(e) {
         if (e.key === 'Enter') {
@@ -14,7 +13,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
-    // Default city on load
     fetchWeather('London');
     
     function fetchWeather() {
@@ -22,10 +20,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const currentWeatherUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
         const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}&units=metric`;
         
-        // Clear previous error
-        errorMessage.textContent = '';
-        
-        // Fetch current weather
+        errorMessage.textContent = '';    
+
         fetch(currentWeatherUrl)
             .then(response => {
                 if (!response.ok) {
@@ -39,7 +35,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 console.error('Error fetching current weather:', err);
             });
         
-        // Fetch forecast
         fetch(forecastUrl)
             .then(response => {
                 if (!response.ok) {
@@ -89,10 +84,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     function displayForecast(data) {
-        // Clear previous forecast
         forecastContainer.innerHTML = '';
         
-        // Group forecasts by day
         const dailyForecasts = {};
         data.list.forEach(forecast => {
             const date = new Date(forecast.dt * 1000).toLocaleDateString();
@@ -102,7 +95,6 @@ document.addEventListener('DOMContentLoaded', function() {
             dailyForecasts[date].push(forecast);
         });
         
-        // Get the next 5 days (excluding today)
         const forecastDates = Object.keys(dailyForecasts).slice(1, 6);
         
         forecastDates.forEach(date => {
@@ -134,4 +126,5 @@ document.addEventListener('DOMContentLoaded', function() {
             forecastContainer.appendChild(forecastCard);
         });
     }
+
 });
